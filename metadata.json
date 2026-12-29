@@ -1,0 +1,6 @@
+{
+  "name": "RED PULSE AI",
+  "description": "One Voice. One Healthcare Journey. Multilingual AI-powered healthcare coordination platform for rural and semi-urban communities in Andhra Pradesh, India.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

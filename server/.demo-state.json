@@ -1,0 +1,353 @@
+{
+  "facilities": [
+    {
+      "id": "phc-mangalagiri",
+      "name": "Mangalagiri Primary Health Centre",
+      "type": "PHC",
+      "district": "Guntur",
+      "mandal": "Mangalagiri",
+      "opTimings": "09:00 AM - 04:00 PM",
+      "doctorsAvailable": 3,
+      "phone": "08645-232104",
+      "services": [
+        "General OP",
+        "Maternal Care",
+        "Vaccination",
+        "Lab Tests"
+      ]
+    },
+    {
+      "id": "chc-tenali",
+      "name": "Tenali Community Health Centre",
+      "type": "CHC",
+      "district": "Guntur",
+      "mandal": "Tenali",
+      "opTimings": "24h Emergency · OP 09:00 AM - 05:00 PM",
+      "doctorsAvailable": 6,
+      "phone": "08644-224108",
+      "services": [
+        "Pediatrics",
+        "OB-GYN",
+        "Dental",
+        "X-Ray",
+        "Emergency"
+      ]
+    },
+    {
+      "id": "dh-guntur",
+      "name": "Government General Hospital, Guntur",
+      "type": "District Hospital",
+      "district": "Guntur",
+      "mandal": "Guntur Urban",
+      "opTimings": "24h Emergency · OP 08:30 AM - 02:00 PM",
+      "doctorsAvailable": 24,
+      "phone": "0863-2220108",
+      "services": [
+        "Cardiology",
+        "Dialysis",
+        "Blood Bank",
+        "Trauma Care"
+      ]
+    },
+    {
+      "id": "phc-kankipadu",
+      "name": "Kankipadu Primary Health Centre",
+      "type": "PHC",
+      "district": "NTR (Vijayawada)",
+      "mandal": "Kankipadu",
+      "opTimings": "09:00 AM - 04:00 PM",
+      "doctorsAvailable": 2,
+      "phone": "0866-2822104",
+      "services": [
+        "General OP",
+        "Diabetes Clinic",
+        "Immunization"
+      ]
+    },
+    {
+      "id": "phc-pendurthi",
+      "name": "Pendurthi Rural Health Centre",
+      "type": "PHC",
+      "district": "Visakhapatnam",
+      "mandal": "Pendurthi",
+      "opTimings": "09:00 AM - 04:30 PM",
+      "doctorsAvailable": 3,
+      "phone": "0891-2765104",
+      "services": [
+        "General OP",
+        "Antenatal Care",
+        "Fever Clinic"
+      ]
+    },
+    {
+      "id": "chc-chandragiri",
+      "name": "Chandragiri Community Hospital",
+      "type": "CHC",
+      "district": "Tirupati",
+      "mandal": "Chandragiri",
+      "opTimings": "24h Emergency · OP 09:00 AM - 04:00 PM",
+      "doctorsAvailable": 5,
+      "phone": "0877-2278108",
+      "services": [
+        "Maternal Ward",
+        "General Medicine",
+        "Snakebite Antivenom"
+      ]
+    }
+  ],
+  "bloodBanks": [
+    {
+      "id": "bb-ggh-guntur",
+      "name": "GGH District Blood Bank, Guntur",
+      "district": "Guntur",
+      "mandal": "Guntur Urban",
+      "phone": "0863-2220144",
+      "lastUpdated": "Today, 09:15 AM (Demo)",
+      "units": {
+        "A+": 18,
+        "A-": 3,
+        "B+": 22,
+        "B-": 2,
+        "O+": 29,
+        "O-": 1,
+        "AB+": 9,
+        "AB-": 2
+      }
+    },
+    {
+      "id": "bb-redcross-vja",
+      "name": "Indian Red Cross Blood Centre, Vijayawada",
+      "district": "NTR (Vijayawada)",
+      "mandal": "Governorpet",
+      "phone": "0866-2437108",
+      "lastUpdated": "Today, 08:40 AM (Demo)",
+      "units": {
+        "A+": 14,
+        "A-": 4,
+        "B+": 19,
+        "B-": 3,
+        "O+": 21,
+        "O-": 4,
+        "AB+": 11,
+        "AB-": 1
+      }
+    },
+    {
+      "id": "bb-kgh-vizag",
+      "name": "King George Hospital Blood Bank",
+      "district": "Visakhapatnam",
+      "mandal": "Maharanipeta",
+      "phone": "0891-2564891",
+      "lastUpdated": "Today, 09:05 AM (Demo)",
+      "units": {
+        "A+": 25,
+        "A-": 5,
+        "B+": 28,
+        "B-": 4,
+        "O+": 34,
+        "O-": 2,
+        "AB+": 13,
+        "AB-": 3
+      }
+    },
+    {
+      "id": "bb-ruia-tirupati",
+      "name": "SVRR Government Hospital Blood Bank",
+      "district": "Tirupati",
+      "mandal": "Tirupati Urban",
+      "phone": "0877-2287777",
+      "lastUpdated": "Today, 08:55 AM (Demo)",
+      "units": {
+        "A+": 12,
+        "A-": 1,
+        "B+": 16,
+        "B-": 2,
+        "O+": 17,
+        "O-": 0,
+        "AB+": 6,
+        "AB-": 1
+      }
+    }
+  ],
+  "bloodRequests": [],
+  "maternalRecords": [
+    {
+      "id": "mat-rec-1",
+      "motherName": "Bhavani Devi",
+      "village": "Atmakur",
+      "mandal": "Mangalagiri",
+      "trimester": "Trimester 3 (31 weeks)",
+      "lastCheckup": "18 Nov 2026",
+      "nextDueDate": "19 Dec 2026",
+      "status": "Overdue",
+      "assignedAsha": "Lakshmi Devi",
+      "assignedAshaPhone": "98480-41203",
+      "notes": "Haemoglobin check (was 9.8 g/dL) and BP monitoring pending",
+      "isDemo": true
+    },
+    {
+      "id": "mat-rec-2",
+      "motherName": "Kavya Sri",
+      "village": "Nidamarru",
+      "mandal": "Mangalagiri",
+      "trimester": "Trimester 2 (20 weeks)",
+      "lastCheckup": "10 Dec 2026",
+      "nextDueDate": "10 Jan 2027",
+      "status": "Upcoming",
+      "assignedAsha": "Padmavathi Nair",
+      "assignedAshaPhone": "98490-77412",
+      "notes": "Anomaly scan scheduled at Tenali CHC",
+      "isDemo": true
+    }
+  ],
+  "vaccinations": [
+    {
+      "id": "vac-missed-1",
+      "childName": "Ananya Reddy",
+      "ageMonths": 18,
+      "vaccineName": "DPT Booster – 1 & OPV",
+      "dueDate": "18 Dec 2026",
+      "location": "Atmakur Anganwadi · PHC Outreach",
+      "status": "Missed",
+      "assignedAsha": "Lakshmi Devi",
+      "isDemo": true
+    },
+    {
+      "id": "vac-due-2",
+      "childName": "Karthikeya Rao",
+      "ageMonths": 9,
+      "vaccineName": "Measles-Rubella (MR) – Dose 1",
+      "dueDate": "04 Jan 2027",
+      "location": "Nidamarru Anganwadi Centre",
+      "status": "Due Soon",
+      "assignedAsha": "Padmavathi Nair",
+      "isDemo": true
+    },
+    {
+      "id": "vac-done-3",
+      "childName": "Ananya Reddy",
+      "ageMonths": 12,
+      "vaccineName": "Vitamin A & JE Dose 1",
+      "dueDate": "12 Jun 2026",
+      "location": "Mangalagiri Primary Health Centre",
+      "status": "Completed",
+      "assignedAsha": "Lakshmi Devi",
+      "isDemo": true
+    }
+  ],
+  "ashaTasks": [
+    {
+      "id": "task-1",
+      "title": "Overdue haemoglobin & BP checkup for Bhavani Devi",
+      "household": "Bhavani Devi · Ward 4",
+      "village": "Atmakur",
+      "assignedTo": "Lakshmi Devi",
+      "priority": "High",
+      "category": "Maternal",
+      "status": "Pending",
+      "dueDate": "Today",
+      "createdAt": "08:30 AM",
+      "sourceAgent": "Maternal Healthcare Agent",
+      "isDemo": true
+    },
+    {
+      "id": "task-2",
+      "title": "Confirm Wednesday outreach visit for Ananya Reddy",
+      "household": "Suresh Reddy · Main Road",
+      "village": "Atmakur",
+      "assignedTo": "Lakshmi Devi",
+      "priority": "High",
+      "category": "Vaccination",
+      "status": "Pending",
+      "dueDate": "Tomorrow",
+      "createdAt": "09:05 AM",
+      "sourceAgent": "Infant & Child Agent",
+      "isDemo": true
+    }
+  ],
+  "medicines": [
+    {
+      "id": "med-1",
+      "name": "Amlodipine 5 mg",
+      "dosage": "1 tablet",
+      "schedule": "Morning",
+      "timeLabel": "08:00 AM",
+      "remainingDays": 14,
+      "takenToday": true,
+      "missedToday": false,
+      "prescribedBy": "Dr. Srinivasa Rao · PHC",
+      "verifiedByHuman": true,
+      "isDemo": true
+    },
+    {
+      "id": "med-2",
+      "name": "Metformin 500 mg",
+      "dosage": "1 tablet",
+      "schedule": "Morning & Night",
+      "timeLabel": "08:30 AM / 08:30 PM",
+      "remainingDays": 5,
+      "takenToday": false,
+      "missedToday": true,
+      "prescribedBy": "Dr. Srinivasa Rao · PHC",
+      "verifiedByHuman": true,
+      "isDemo": true
+    },
+    {
+      "id": "med-3",
+      "name": "Iron & Folic Acid (IFA)",
+      "dosage": "1 tablet",
+      "schedule": "Afternoon",
+      "timeLabel": "01:30 PM",
+      "remainingDays": 21,
+      "takenToday": false,
+      "missedToday": false,
+      "prescribedBy": "ASHA Lakshmi Devi",
+      "verifiedByHuman": true,
+      "isDemo": true
+    }
+  ],
+  "agentEvents": [
+    {
+      "userRequest": "What did I just ask? Also Guntur lo PHC timings cheppandi.",
+      "channel": "text",
+      "agentName": "PHC Coordination Agent",
+      "toolName": "find_phc_or_hospital",
+      "dataSource": "demo_store",
+      "status": "completed",
+      "durationMs": 0,
+      "confirmationRequired": false,
+      "resultSummary": "Found 3 centre(s) (Demo records)",
+      "followUpStatus": "Verified in demo store",
+      "isDemo": true,
+      "timeline": [
+        {
+          "step": "Request received",
+          "state": "done"
+        },
+        {
+          "step": "Intent identified",
+          "state": "done"
+        },
+        {
+          "step": "Tool selected",
+          "state": "done"
+        },
+        {
+          "step": "Records retrieved",
+          "state": "done"
+        },
+        {
+          "step": "Action executed",
+          "state": "done"
+        },
+        {
+          "step": "Result verified",
+          "state": "done"
+        }
+      ],
+      "id": "evt-1798575081761-3t4d",
+      "timestamp": "08:11:21 PM"
+    }
+  ],
+  "pendingConfirmations": []
+}

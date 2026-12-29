@@ -1,0 +1,352 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ── Shared Hardened Primitives ─────────────────────────────────────────────
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function hasParentUser(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // ── Entity Validation Blueprints (verbatim bounds from firebase-blueprint.json) ──
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'district', 'seededDemo', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'role', 'district', 'seededDemo', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.uid == userId
+        && isBoundedString(data.displayName, 1, 120)
+        && data.role in ['citizen', 'asha', 'coordinator']
+        && isBoundedString(data.district, 1, 64)
+        && data.seededDemo is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAppointment(data, userId) {
+      return data.keys().hasAll(['ownerId', 'facilityName', 'facilityType', 'district', 'doctorName', 'department', 'date', 'time', 'patientName', 'status', 'isDemo', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'facilityName', 'facilityType', 'district', 'doctorName', 'department', 'date', 'time', 'patientName', 'status', 'isDemo', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && isBoundedString(data.facilityName, 1, 160)
+        && data.facilityType in ['PHC', 'CHC', 'District Hospital']
+        && isBoundedString(data.district, 1, 64)
+        && isBoundedString(data.doctorName, 1, 120)
+        && isBoundedString(data.department, 1, 80)
+        && isBoundedString(data.date, 1, 40)
+        && isBoundedString(data.time, 1, 40)
+        && isBoundedString(data.patientName, 1, 120)
+        && data.status in ['Confirmed', 'Upcoming', 'Completed', 'Cancelled']
+        && data.isDemo is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidVaccination(data, userId) {
+      return data.keys().hasAll(['ownerId', 'beneficiary', 'vaccineName', 'dueDate', 'location', 'status', 'isDemo', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'beneficiary', 'vaccineName', 'dueDate', 'location', 'status', 'isDemo', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && isBoundedString(data.beneficiary, 1, 120)
+        && isBoundedString(data.vaccineName, 1, 140)
+        && isBoundedString(data.dueDate, 1, 40)
+        && isBoundedString(data.location, 1, 160)
+        && data.status in ['Missed', 'Due Soon', 'Scheduled', 'Completed']
+        && data.isDemo is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMedicine(data, userId) {
+      return data.keys().hasAll(['ownerId', 'name', 'dosage', 'schedule', 'timeLabel', 'remainingDays', 'takenToday', 'prescribedBy', 'isDemo', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'name', 'dosage', 'schedule', 'timeLabel', 'remainingDays', 'takenToday', 'prescribedBy', 'isDemo', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && isBoundedString(data.name, 1, 120)
+        && isBoundedString(data.dosage, 1, 80)
+        && data.schedule in ['Morning', 'Afternoon', 'Night', 'Morning & Night']
+        && isBoundedString(data.timeLabel, 1, 40)
+        && data.remainingDays is int
+        && data.remainingDays >= 0
+        && data.remainingDays <= 365
+        && data.takenToday is bool
+        && isBoundedString(data.prescribedBy, 1, 120)
+        && data.isDemo is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBloodRequest(data, userId) {
+      return data.keys().hasAll(['ownerId', 'bankName', 'bloodGroup', 'units', 'patientName', 'urgency', 'status', 'isDemo', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'bankName', 'bloodGroup', 'units', 'patientName', 'urgency', 'status', 'isDemo', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && isBoundedString(data.bankName, 1, 160)
+        && data.bloodGroup in ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-']
+        && data.units is int
+        && data.units >= 1
+        && data.units <= 10
+        && isBoundedString(data.patientName, 1, 120)
+        && data.urgency in ['routine', 'urgent', 'emergency']
+        && data.status in ['Pending Verification', 'Confirmed (Demo)', 'Completed', 'Cancelled']
+        && data.isDemo is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAshaTask(data, userId) {
+      return data.keys().hasAll(['ownerId', 'title', 'household', 'village', 'assignedTo', 'priority', 'category', 'status', 'isDemo', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'title', 'household', 'village', 'assignedTo', 'priority', 'category', 'status', 'isDemo', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && isBoundedString(data.title, 1, 180)
+        && isBoundedString(data.household, 1, 140)
+        && isBoundedString(data.village, 1, 80)
+        && isBoundedString(data.assignedTo, 1, 120)
+        && data.priority in ['High', 'Medium', 'Routine']
+        && data.category in ['Maternal', 'Vaccination', 'Medicine', 'Senior Care']
+        && data.status in ['Pending', 'In Progress', 'Completed']
+        && data.isDemo is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidChatMessage(data, userId) {
+      return data.keys().hasAll(['ownerId', 'role', 'text', 'timestampLabel', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'role', 'text', 'timestampLabel', 'createdAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && data.role in ['user', 'assistant']
+        && isBoundedString(data.text, 1, 4000)
+        && isBoundedString(data.timestampLabel, 1, 32)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidDiagnosticProbe(data, userId) {
+      return data.keys().hasAll(['ownerId', 'probeValue', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'probeValue', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && isBoundedString(data.probeValue, 1, 120)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // ── Startup Connection Probe (read-only single doc, no list/write) ─────────
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+      allow list, create, update, delete: if false;
+    }
+
+    // ── User Profile Root & Strict Owner-Scoped Subcollections ─────────────────
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'role', 'district', 'seededDemo', 'updatedAt']);
+      allow delete: if false;
+
+      match /appointments/{appointmentId} {
+        allow get: if isValidId(userId) && isValidId(appointmentId) && isOwner(userId) && hasParentUser(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerified()
+          && isValidId(userId) && isValidId(appointmentId)
+          && isOwner(userId)
+          && isValidAppointment(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasParentUser(userId);
+        allow update: if isVerified()
+          && isValidId(userId) && isValidId(appointmentId)
+          && isOwner(userId)
+          && isValidAppointment(incoming(), userId)
+          && existing().status != 'Completed'
+          && existing().status != 'Cancelled'
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'date', 'time', 'updatedAt'])
+          && hasParentUser(userId);
+        allow delete: if isVerified() && isValidId(userId) && isValidId(appointmentId) && isOwner(userId) && hasParentUser(userId);
+      }
+
+      match /vaccinations/{vaccinationId} {
+        allow get: if isValidId(userId) && isValidId(vaccinationId) && isOwner(userId) && hasParentUser(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerified()
+          && isValidId(userId) && isValidId(vaccinationId)
+          && isOwner(userId)
+          && isValidVaccination(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasParentUser(userId);
+        allow update: if isVerified()
+          && isValidId(userId) && isValidId(vaccinationId)
+          && isOwner(userId)
+          && isValidVaccination(incoming(), userId)
+          && existing().status != 'Completed'
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'dueDate', 'updatedAt'])
+          && hasParentUser(userId);
+        allow delete: if isVerified() && isValidId(userId) && isValidId(vaccinationId) && isOwner(userId) && hasParentUser(userId);
+      }
+
+      match /medicines/{medicineId} {
+        allow get: if isValidId(userId) && isValidId(medicineId) && isOwner(userId) && hasParentUser(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerified()
+          && isValidId(userId) && isValidId(medicineId)
+          && isOwner(userId)
+          && isValidMedicine(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasParentUser(userId);
+        allow update: if isVerified()
+          && isValidId(userId) && isValidId(medicineId)
+          && isOwner(userId)
+          && isValidMedicine(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['takenToday', 'remainingDays', 'timeLabel', 'schedule', 'updatedAt'])
+          && hasParentUser(userId);
+        allow delete: if isVerified() && isValidId(userId) && isValidId(medicineId) && isOwner(userId) && hasParentUser(userId);
+      }
+
+      match /bloodRequests/{requestId} {
+        allow get: if isValidId(userId) && isValidId(requestId) && isOwner(userId) && hasParentUser(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerified()
+          && isValidId(userId) && isValidId(requestId)
+          && isOwner(userId)
+          && isValidBloodRequest(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasParentUser(userId);
+        allow update: if isVerified()
+          && isValidId(userId) && isValidId(requestId)
+          && isOwner(userId)
+          && isValidBloodRequest(incoming(), userId)
+          && existing().status != 'Completed'
+          && existing().status != 'Cancelled'
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          && hasParentUser(userId);
+        allow delete: if isVerified() && isValidId(userId) && isValidId(requestId) && isOwner(userId) && hasParentUser(userId);
+      }
+
+      match /ashaTasks/{taskId} {
+        allow get: if isValidId(userId) && isValidId(taskId) && isOwner(userId) && hasParentUser(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerified()
+          && isValidId(userId) && isValidId(taskId)
+          && isOwner(userId)
+          && isValidAshaTask(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasParentUser(userId);
+        allow update: if isVerified()
+          && isValidId(userId) && isValidId(taskId)
+          && isOwner(userId)
+          && isValidAshaTask(incoming(), userId)
+          && existing().status != 'Completed'
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'priority', 'updatedAt'])
+          && hasParentUser(userId);
+        allow delete: if isVerified() && isValidId(userId) && isValidId(taskId) && isOwner(userId) && hasParentUser(userId);
+      }
+
+      match /chatMessages/{messageId} {
+        allow get: if isValidId(userId) && isValidId(messageId) && isOwner(userId) && hasParentUser(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerified()
+          && isValidId(userId) && isValidId(messageId)
+          && isOwner(userId)
+          && isValidChatMessage(incoming(), userId)
+          && incoming().createdAt == request.time
+          && hasParentUser(userId);
+        allow update: if false;
+        allow delete: if isVerified() && isValidId(userId) && isValidId(messageId) && isOwner(userId) && hasParentUser(userId);
+      }
+
+      match /diagnostics/{diagId} {
+        allow get: if isValidId(userId) && isValidId(diagId) && isOwner(userId) && hasParentUser(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerified()
+          && isValidId(userId) && isValidId(diagId)
+          && isOwner(userId)
+          && isValidDiagnosticProbe(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasParentUser(userId);
+        allow update: if isVerified()
+          && isValidId(userId) && isValidId(diagId)
+          && isOwner(userId)
+          && isValidDiagnosticProbe(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['probeValue', 'updatedAt'])
+          && hasParentUser(userId);
+        allow delete: if isVerified() && isValidId(userId) && isValidId(diagId) && isOwner(userId) && hasParentUser(userId);
+      }
+    }
+  }
+}

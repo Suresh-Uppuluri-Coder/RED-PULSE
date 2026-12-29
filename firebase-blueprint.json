@@ -1,0 +1,172 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and demo seeding state for RED PULSE AI.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["citizen", "asha", "coordinator"] },
+        "district": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "seededDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "district", "seededDemo", "createdAt", "updatedAt"]
+    },
+    "AppointmentRecord": {
+      "title": "AppointmentRecord",
+      "description": "Fictional or user-created PHC/hospital appointment record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "facilityName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "facilityType": { "type": "string", "enum": ["PHC", "CHC", "District Hospital"] },
+        "district": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "doctorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "department": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "date": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "time": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "patientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Confirmed", "Upcoming", "Completed", "Cancelled"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "facilityName", "facilityType", "district", "doctorName", "department", "date", "time", "patientName", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "VaccinationRecord": {
+      "title": "VaccinationRecord",
+      "description": "Fictional or user-tracked immunization record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "beneficiary": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "vaccineName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "dueDate": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "location": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "status": { "type": "string", "enum": ["Missed", "Due Soon", "Scheduled", "Completed"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "beneficiary", "vaccineName", "dueDate", "location", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "MedicineRecord": {
+      "title": "MedicineRecord",
+      "description": "User medicine reminder synced to Firestore.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "dosage": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "schedule": { "type": "string", "enum": ["Morning", "Afternoon", "Night", "Morning & Night"] },
+        "timeLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "remainingDays": { "type": "integer" },
+        "takenToday": { "type": "boolean" },
+        "prescribedBy": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "dosage", "schedule", "timeLabel", "remainingDays", "takenToday", "prescribedBy", "isDemo", "createdAt", "updatedAt"]
+    },
+    "BloodRequestRecord": {
+      "title": "BloodRequestRecord",
+      "description": "Confirmed fictional/demo blood request record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bankName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "bloodGroup": { "type": "string", "enum": ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"] },
+        "units": { "type": "integer" },
+        "patientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "urgency": { "type": "string", "enum": ["routine", "urgent", "emergency"] },
+        "status": { "type": "string", "enum": ["Pending Verification", "Confirmed (Demo)", "Completed", "Cancelled"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "bankName", "bloodGroup", "units", "patientName", "urgency", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "AshaTaskRecord": {
+      "title": "AshaTaskRecord",
+      "description": "ASHA household follow-up task record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "household": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "village": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "assignedTo": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "priority": { "type": "string", "enum": ["High", "Medium", "Routine"] },
+        "category": { "type": "string", "enum": ["Maternal", "Vaccination", "Medicine", "Senior Care"] },
+        "status": { "type": "string", "enum": ["Pending", "In Progress", "Completed"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "household", "village", "assignedTo", "priority", "category", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "ChatMessageRecord": {
+      "title": "ChatMessageRecord",
+      "description": "Persisted multilingual AI conversation message.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "timestampLabel": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "role", "text", "timestampLabel", "createdAt"]
+    },
+    "DiagnosticProbeRecord": {
+      "title": "DiagnosticProbeRecord",
+      "description": "Owner-scoped Firestore read/write verification probe document.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "probeValue": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "probeValue", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and demo seeding sentinel for authenticated account."
+    },
+    "/users/{userId}/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/AppointmentRecord" },
+      "description": "Owner-scoped PHC and hospital appointments."
+    },
+    "/users/{userId}/vaccinations/{vaccinationId}": {
+      "schema": { "$ref": "#/entities/VaccinationRecord" },
+      "description": "Owner-scoped child vaccination records."
+    },
+    "/users/{userId}/medicines/{medicineId}": {
+      "schema": { "$ref": "#/entities/MedicineRecord" },
+      "description": "Owner-scoped medicine reminders."
+    },
+    "/users/{userId}/bloodRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/BloodRequestRecord" },
+      "description": "Owner-scoped confirmed demo blood requests."
+    },
+    "/users/{userId}/ashaTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/AshaTaskRecord" },
+      "description": "Owner-scoped ASHA household follow-up tasks."
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessageRecord" },
+      "description": "Owner-scoped conversation history messages."
+    },
+    "/users/{userId}/diagnostics/{diagId}": {
+      "schema": { "$ref": "#/entities/DiagnosticProbeRecord" },
+      "description": "Owner-scoped Firestore read/write verification probes."
+    }
+  }
+}

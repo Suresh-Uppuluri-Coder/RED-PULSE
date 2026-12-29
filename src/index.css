@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-crimson-50: #fdf2f3;
+  --color-crimson-100: #fbe4e7;
+  --color-crimson-200: #f6c9cf;
+  --color-crimson-600: #c6283a;
+  --color-crimson-700: #a61f2f;
+  --color-crimson-800: #8a1b28;
+
+  --color-navy-50: #f1f5f9;
+  --color-navy-100: #e2e8f0;
+  --color-navy-700: #1e3a5f;
+  --color-navy-800: #153154;
+  --color-navy-900: #102744;
+  --color-navy-950: #0b1c31;
+
+  --font-display: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Telugu", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f6f8fa;
+    color: #102744;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  body {
+    margin: 0;
+    background-color: #f6f8fa;
+    color: #102744;
+    overflow-x: hidden;
+  }
+
+  button, a, select, input, textarea {
+    outline-color: #c6283a;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle ECG pulse draw for voice active / logo hover */
+@keyframes pulse-line {
+  0% {
+    stroke-dashoffset: 64;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -64;
+  }
+}
+
+.ecg-animate {
+  stroke-dasharray: 64;
+  animation: pulse-line 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Voice bar equalizer */
+@keyframes voice-bar {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.voice-bar-1 {
+  animation: voice-bar 0.9s ease-in-out infinite;
+}
+.voice-bar-2 {
+  animation: voice-bar 0.75s ease-in-out 0.15s infinite;
+}
+.voice-bar-3 {
+  animation: voice-bar 1.05s ease-in-out 0.3s infinite;
+}
+.voice-bar-4 {
+  animation: voice-bar 0.8s ease-in-out 0.45s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ecg-animate,
+  .voice-bar-1,
+  .voice-bar-2,
+  .voice-bar-3,
+  .voice-bar-4 {
+    animation: none;
+  }
+}
